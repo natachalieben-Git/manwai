@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manawaï Odyssée — Voyager. Vibrer. Prospérer.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ── Palette Polynésie ── */
+    --lagon:      #1EBCD6;   /* bleu lagon vif */
+    --lagon-deep: #0B8CA8;   /* lagon profond */
+    --turquoise:  #30C8D0;   /* turquoise clair */
+    --ocean-dark: #08404F;   /* bleu océan très foncé — texte principal */
+    --teal-text:  #055060;   /* bleu teal foncé — sous-titres */
+    --gold:       #8C5A0A;   /* or foncé lisible */
+    --gold-light: #C9A84C;   /* or décoratif */
+    --sand:       #F5E6C0;   /* sable clair */
+    --sand-warm:  #E8C87A;   /* sable doré chaud */
+    --cream:      #FDFAF2;   /* fond crème lumineux */
+    --white:      #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ocean-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.1rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(8, 64, 79, 0.95);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201,168,76,0.35);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem; color: var(--sand); letter-spacing: 0.06em;
+  }
+  .nav-logo span { color: var(--gold-light); font-style: italic; }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    color: rgba(245,230,192,0.8); text-decoration: none;
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta-rdv {
+    background: var(--lagon) !important; color: white !important;
+    padding: 0.55rem 1.3rem; border-radius: 3px;
+    font-weight: 600 !important;
+  }
+  .nav-cta-rdv:hover { background: var(--turquoise) !important; }
+
+  /* ─── BOUTONS GLOBAUX ─── */
+  .btn-lagon {
+    background: var(--lagon); color: white;
+    padding: 1rem 2.2rem; border: none; cursor: pointer;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s; display: inline-block;
+    border-radius: 3px;
+  }
+  .btn-lagon:hover { background: var(--lagon-deep); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(30,188,214,0.35); }
+
+  .btn-gold {
+    background: var(--gold); color: white;
+    padding: 1rem 2.2rem; border: none; cursor: pointer;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s; display: inline-block;
+    border-radius: 3px;
+  }
+  .btn-gold:hover { background: #7A4D08; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(140,90,10,0.35); }
+
+  .btn-ghost-light {
+    background: transparent; color: var(--sand);
+    padding: 1rem 2.2rem; border: 2px solid rgba(245,230,192,0.5);
+    cursor: pointer; font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s; display: inline-block;
+    border-radius: 3px;
+  }
+  .btn-ghost-light:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+  .btn-ghost-dark {
+    background: transparent; color: var(--ocean-dark);
+    padding: 1rem 2.2rem; border: 2px solid var(--lagon);
+    cursor: pointer; font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s; display: inline-block;
+    border-radius: 3px;
+  }
+  .btn-ghost-dark:hover { background: var(--lagon); color: white; }
+
+  .cta-group { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; margin-top: 2rem; }
+  .cta-group.centered { justify-content: center; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(170deg, #083C4A 0%, #0B5A6E 45%, #1580A0 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden; padding-top: 5rem;
+  }
+  /* Vagues décoratives hero */
+  #hero::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 180px;
+    background: linear-gradient(to bottom, transparent, rgba(30,188,214,0.12));
+    clip-path: ellipse(110% 100% at 50% 100%);
+  }
+  .hero-glow {
+    position: absolute; border-radius: 50%;
+    filter: blur(90px); pointer-events: none;
+  }
+  .glow-1 { width: 500px; height: 500px; background: var(--lagon); opacity: 0.18; top: -80px; right: -60px; }
+  .glow-2 { width: 350px; height: 350px; background: var(--sand-warm); opacity: 0.12; bottom: 80px; left: -60px; }
+  .glow-3 { width: 250px; height: 250px; background: var(--turquoise); opacity: 0.15; top: 40%; left: 42%; }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto; padding: 0 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold-light); }
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 3.8rem; line-height: 1.1; color: var(--sand); margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.3rem; font-weight: 300; color: rgba(245,230,192,0.8);
+    line-height: 1.7; margin-bottom: 0.5rem;
+  }
+  .hero-visual { display: flex; flex-direction: column; gap: 1.1rem; }
+  .hero-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(30,188,214,0.3);
+    padding: 1.8rem; backdrop-filter: blur(12px);
+    border-radius: 4px;
+    animation: floatCard 6s ease-in-out infinite;
+  }
+  .hero-card:nth-child(2) { margin-left: 2rem; animation-delay: -2s; }
+  .hero-card:nth-child(3) { margin-left: 1rem; animation-delay: -4s; }
+  @keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .card-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .card-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; color: var(--sand); margin-bottom: 0.4rem; }
+  .card-desc { font-size: 0.75rem; color: rgba(245,230,192,0.7); line-height: 1.6; }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 4rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--lagon-deep); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 30px; height: 1px; background: var(--lagon); }
+
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.8rem; line-height: 1.2; color: var(--ocean-dark); margin-bottom: 1.5rem;
+  }
+  h2 em { font-style: italic; color: var(--lagon-deep); }
+  .section-intro {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.2rem; color: var(--teal-text); line-height: 1.8; max-width: 680px;
+  }
+
+  /* ─── BANDEAU CTA intermédiaire ─── */
+  .cta-band {
+    background: linear-gradient(135deg, var(--lagon) 0%, var(--lagon-deep) 100%);
+    padding: 3.5rem 4rem;
+    text-align: center;
+  }
+  .cta-band h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.8rem; color: white; margin-bottom: 0.8rem;
+  }
+  .cta-band p { font-size: 0.9rem; color: rgba(255,255,255,0.85); margin-bottom: 1.8rem; line-height: 1.7; }
+
+  /* ─── À PROPOS ─── */
+  #about { background: white; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 4rem; }
+  .about-quote {
+    position: relative; padding: 3rem;
+    background: linear-gradient(145deg, var(--ocean-dark), var(--lagon-deep));
+    color: var(--sand); border-radius: 4px;
+  }
+  .about-quote::before {
+    content: '"'; font-family: 'Playfair Display', Georgia, serif;
+    font-size: 8rem; color: var(--gold-light); opacity: 0.25;
+    position: absolute; top: -1rem; left: 1rem; line-height: 1;
+  }
+  .about-quote p {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.4rem; font-style: italic; line-height: 1.7; position: relative; z-index: 1;
+  }
+  .about-quote cite { display: block; margin-top: 1.5rem; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); }
+  .about-text p { font-size: 0.95rem; line-height: 1.8; color: var(--teal-text); margin-bottom: 1.2rem; }
+  .about-values { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .value-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .value-dot { width: 8px; height: 8px; background: var(--lagon); border-radius: 50%; margin-top: 0.4rem; flex-shrink: 0; }
+  .value-item p { font-size: 0.85rem !important; margin: 0 !important; color: var(--teal-text) !important; line-height: 1.6; }
+  .value-item strong { color: var(--ocean-dark); }
+
+  /* ─── OFFRE ─── */
+  #offre { background: var(--cream); }
+  .offre-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+  .offre-card {
+    background: white; border-top: 3px solid var(--lagon);
+    padding: 2.5rem; transition: transform 0.3s, box-shadow 0.3s; border-radius: 0 0 4px 4px;
+  }
+  .offre-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(11,140,168,0.14); }
+  .offre-card.featured { background: linear-gradient(145deg, var(--ocean-dark), var(--lagon-deep)); border-top-color: var(--gold-light); }
+  .offre-icon { font-size: 2.2rem; margin-bottom: 1.5rem; }
+  .offre-card h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; color: var(--ocean-dark); margin-bottom: 1rem; }
+  .offre-card.featured h3 { color: var(--sand); }
+  .offre-card > p { font-size: 0.85rem; line-height: 1.7; color: var(--teal-text); margin-bottom: 0; }
+  .offre-card.featured > p { color: rgba(245,230,192,0.8); }
+  .offre-list { list-style: none; margin-top: 1.5rem; margin-bottom: 1.8rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .offre-list li { font-size: 0.8rem; color: var(--teal-text); display: flex; gap: 0.7rem; align-items: flex-start; }
+  .offre-card.featured .offre-list li { color: rgba(245,230,192,0.8); }
+  .offre-list li::before { content: '✦'; color: var(--gold-light); font-size: 0.6rem; flex-shrink: 0; margin-top: 0.15rem; }
+
+  /* ─── POUR QUI ─── */
+  #pour-qui { background: linear-gradient(170deg, var(--ocean-dark) 0%, #0A5060 100%); }
+  #pour-qui h2 { color: var(--sand); }
+  #pour-qui h2 em { color: var(--gold-light); }
+  #pour-qui .section-intro { color: rgba(245,230,192,0.75); }
+  #pour-qui .section-eyebrow { color: var(--gold-light); }
+  #pour-qui .section-eyebrow::before { background: var(--gold-light); }
+  .persona-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 4rem; }
+  .persona-card {
+    border: 1px solid rgba(30,188,214,0.25); padding: 2.5rem;
+    position: relative; overflow: hidden; transition: border-color 0.3s; border-radius: 4px;
+  }
+  .persona-card:hover { border-color: var(--gold-light); background: rgba(255,255,255,0.04); }
+  .persona-emoji { font-size: 2.5rem; margin-bottom: 1.2rem; }
+  .persona-card h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; color: var(--sand); margin-bottom: 0.8rem; }
+  .persona-card p { font-size: 0.85rem; color: rgba(245,230,192,0.75); line-height: 1.7; }
+
+  /* ─── RÉSULTATS ─── */
+  #resultats { background: white; }
+  .stats-banner { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 4rem; border: 1px solid rgba(11,140,168,0.15); border-radius: 4px; overflow: hidden; }
+  .stat-item { padding: 2.5rem; text-align: center; border-right: 1px solid rgba(11,140,168,0.12); }
+  .stat-item:last-child { border-right: none; }
+  .stat-number { font-family: 'Playfair Display', Georgia, serif; font-size: 3rem; color: var(--lagon-deep); display: block; }
+  .stat-label { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--teal-text); text-transform: uppercase; margin-top: 0.5rem; }
+  .temoignages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .temoignage { background: var(--cream); padding: 2rem; border-left: 3px solid var(--lagon); border-radius: 0 4px 4px 0; }
+  .temoignage-text { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.05rem; font-style: italic; color: var(--ocean-dark); line-height: 1.7; margin-bottom: 1.5rem; }
+  .temoignage-author { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lagon-deep); }
+
+  /* ─── PROCESSUS ─── */
+  #processus { background: var(--cream); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 4rem; position: relative; }
+  .steps::before {
+    content: ''; position: absolute;
+    top: 2rem; left: 10%; width: 80%; height: 2px;
+    background: linear-gradient(to right, transparent, var(--lagon), var(--gold-light), transparent);
+  }
+  .step { padding: 0 1.5rem; padding-top: 4.5rem; text-align: center; position: relative; }
+  .step-number {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 4rem; height: 4rem; background: var(--cream);
+    border: 2px solid var(--lagon); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', Georgia, serif; font-size: 1.2rem; color: var(--lagon-deep);
+  }
+  .step h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; color: var(--ocean-dark); margin-bottom: 0.8rem; }
+  .step p { font-size: 0.8rem; color: var(--teal-text); line-height: 1.6; }
+
+  /* ─── TRAVORIUM ─── */
+  #travorium { background: linear-gradient(170deg, var(--ocean-dark) 0%, #0A5060 100%); }
+  #travorium h2 { color: var(--sand); }
+  #travorium h2 em { color: var(--gold-light); }
+  #travorium .section-eyebrow { color: var(--gold-light); }
+  #travorium .section-eyebrow::before { background: var(--gold-light); }
+  .travorium-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 4rem; }
+  .travorium-features { display: flex; flex-direction: column; gap: 1.5rem; }
+  .feature-item {
+    display: flex; gap: 1.5rem; align-items: flex-start; padding: 1.5rem;
+    border: 1px solid rgba(30,188,214,0.2); transition: border-color 0.3s, background 0.3s; border-radius: 4px;
+  }
+  .feature-item:hover { border-color: rgba(30,188,214,0.5); background: rgba(255,255,255,0.04); }
+  .feature-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .feature-text h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; color: var(--sand); margin-bottom: 0.4rem; }
+  .feature-text p { font-size: 0.8rem; color: rgba(245,230,192,0.75); line-height: 1.6; }
+  .travorium-cta {
+    background: rgba(30,188,214,0.08); border: 1px solid rgba(30,188,214,0.3);
+    padding: 3rem; text-align: center; border-radius: 4px;
+  }
+  .travorium-cta h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.8rem; color: var(--sand); margin-bottom: 1rem; }
+  .travorium-cta p { font-size: 0.9rem; color: rgba(245,230,192,0.8); line-height: 1.7; margin-bottom: 1.5rem; }
+  .badge-exclusif {
+    display: inline-block; background: var(--lagon); color: white;
+    padding: 0.4rem 1.2rem; font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 1.2rem; border-radius: 20px; font-weight: 600;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: linear-gradient(135deg, var(--lagon) 0%, var(--lagon-deep) 60%, var(--ocean-dark) 100%);
+  }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  #contact h2 { color: white; }
+  #contact h2 em { color: var(--sand-warm); font-style: italic; }
+  #contact .section-intro { color: rgba(255,255,255,0.88); }
+  #contact .section-eyebrow { color: var(--sand-warm); }
+  #contact .section-eyebrow::before { background: var(--sand-warm); }
+  .contact-info-item { display: flex; gap: 1rem; align-items: center; color: white; font-size: 0.85rem; margin-bottom: 0.9rem; }
+  .contact-info-item span { color: rgba(255,255,255,0.65); font-size: 1.1rem; }
+  .contact-info-item a { color: white; text-decoration: none; }
+  .contact-info-item a:hover { text-decoration: underline; color: var(--sand-warm); }
+  .contact-form { background: white; padding: 3rem; border-radius: 4px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+  .form-group { margin-bottom: 1.4rem; }
+  .form-group label { display: block; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ocean-dark); margin-bottom: 0.5rem; font-weight: 600; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.9rem; border: 1px solid rgba(11,140,168,0.25);
+    background: var(--cream); font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 0.85rem; color: var(--ocean-dark); outline: none; transition: border-color 0.3s; border-radius: 3px;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--lagon); }
+  .form-group textarea { height: 90px; resize: none; }
+  .form-submit {
+    width: 100%; background: var(--lagon); color: white;
+    border: none; padding: 1.1rem;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.3s; text-align: center;
+    text-decoration: none; display: block; border-radius: 3px; font-weight: 600;
+  }
+  .form-submit:hover { background: var(--lagon-deep); }
+
+  /* ─── FOOTER ─── */
+  footer { background: #051E26; color: rgba(245,230,192,0.65); padding: 3rem 4rem 2rem; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(30,188,214,0.12); }
+  .footer-brand-name { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; color: var(--sand); margin-bottom: 1rem; }
+  .footer-brand-name span { color: var(--gold-light); font-style: italic; }
+  .footer-tagline { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; color: rgba(245,230,192,0.8); font-size: 1rem; margin-bottom: 1.2rem; }
+  .footer-desc { font-size: 0.8rem; line-height: 1.7; }
+  .footer-col h4 { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.2rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a { font-size: 0.8rem; color: rgba(245,230,192,0.6); text-decoration: none; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: rgba(245,230,192,0.4); text-decoration: none; transition: color 0.3s; font-size: 0.72rem; }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* ─── REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero-content { grid-template-columns: 1fr; padding: 0 1.5rem; }
+    .hero-visual { display: none; }
+    h1 { font-size: 2.4rem; }
+    section { padding: 4rem 1.5rem; }
+    .cta-band { padding: 3rem 1.5rem; }
+    h2 { font-size: 2rem; }
+    .about-grid, .travorium-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .offre-grid, .persona-grid, .temoignages { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps::before { display: none; }
+    .stats-banner { grid-template-columns: 1fr 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid rgba(11,140,168,0.12); }
+    .footer-inner { grid-template-columns: 1fr; }
+    .cta-group { flex-direction: column; align-items: flex-start; }
+    .cta-group.centered { align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ NAVIGATION ══════════════════════════ -->
+<nav>
+  <div class="nav-logo">Manawaï <span>Odyssée</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">L'aventure</a></li>
+    <li><a href="#offre">L'offre</a></li>
+    <li><a href="#pour-qui">Pour qui ?</a></li>
+    <li><a href="#travorium">Club Platinium</a></li>
+    <li><a href="https://calendly.com/natacha-lieben" target="_blank" class="nav-cta-rdv">Séance gratuite</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════ HERO ══════════════════════════════ -->
+<section id="hero">
+  <div class="hero-glow glow-1"></div>
+  <div class="hero-glow glow-2"></div>
+  <div class="hero-glow glow-3"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Manawaï Odyssée × Club Platinium</div>
+      <h1>Voyager <em>plus.</em><br>Vivre <em>mieux.</em><br>Prospérer <em>librement.</em></h1>
+      <p class="hero-sub">Un accompagnement stratégique pour les femmes qui refusent de choisir entre la liberté, les voyages et la sécurité financière.</p>
+      <div class="cta-group">
+        <a href="https://calendly.com/natacha-lieben" target="_blank" class="btn-lagon">🗓 Réserver ma séance gratuite</a>
+        <a href="https://travorium.com/enroll.php?sponsor=45465" target="_blank" class="btn-ghost-light">✈ Découvrir le Club</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="card-icon">✈️</div>
+        <div class="card-title">Voyager jusqu'à –70%</div>
+        <div class="card-desc">Accédez à + de 2 000 destinations et complexes à prix membres exclusifs, hôtels 4 et 5 étoiles inclus.</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-icon">💫</div>
+        <div class="card-title">Revenu passif stable</div>
+        <div class="card-desc">Construisez un portefeuille de clients et partenaires générateur de revenus récurrents et illimités.</div>
+      </div>
+      <div class="hero-card">
+        <div class="card-icon">🧭</div>
+        <div class="card-title">Accompagnement sur-mesure</div>
+        <div class="card-desc">Stratégie, mindset et outils concrets pour une reconversion réussie, alignée avec vos valeurs et votre santé.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ À PROPOS ══════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="section-eyebrow">L'histoire</div>
+    <h2>Une vision née au <em>bout du monde</em></h2>
+    <p class="section-intro">Manawaï signifie "l'eau vive" en polynésien — cette force qui coule, qui nourrit, qui trouve toujours son chemin. C'est cette énergie que je vous invite à retrouver.</p>
+    <div class="about-grid reveal">
+      <div class="about-quote">
+        <p>Il existe une vie où l'on voyage souvent, dans des endroits magnifiques, sans sacrifier sa santé ni sa sérénité — et où l'on gagne sa vie en aidant d'autres femmes à en faire autant.</p>
+        <cite>— La promesse Manawaï Odyssée</cite>
+      </div>
+      <div class="about-text">
+        <p>Manawaï Odyssée est née d'une conviction profonde : les femmes méritent d'accéder à une liberté totale — de mouvement, de temps et de revenus — sans attendre la retraite pour en profiter.</p>
+        <p>En partenariat avec le Club Platinium Travorium, la plateforme de voyage et d'opportunité commerciale présente dans plus de 65 pays, j'accompagne des femmes en quête de sens à créer leur lifestyle idéal dès aujourd'hui.</p>
+        <p>Mon approche est humaine, progressive et sans pression. Je crois en un modèle où voyager davantage et gagner sa vie vont de pair — naturellement, joyeusement.</p>
+        <div class="about-values">
+          <div class="value-item"><div class="value-dot"></div><p><strong>Authenticité :</strong> Un accompagnement humain, profondément aligné avec vos valeurs et vos aspirations réelles.</p></div>
+          <div class="value-item"><div class="value-dot"></div><p><strong>Liberté réelle :</strong> Des voyages plus fréquents, plus confortables, à moindre coût — dès le premier mois.</p></div>
+          <div class="value-item"><div class="value-dot"></div><p><strong>Prospérité durable :</strong> Un revenu passif qui grandit avec votre réseau, à votre rythme et selon vos objectifs.</p></div>
+          <div class="value-item"><div class="value-dot"></div><p><strong>Santé préservée :</strong> Un modèle conçu pour vivre mieux et plus longtemps — pas pour s'épuiser davantage.</p></div>
+        </div>
+        <div class="cta-group" style="margin-top:2rem;">
+          <a href="https://calendly.com/natacha-lieben" target="_blank" class="btn-lagon">🗓 Parlons de votre projet</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ L'OFFRE ══════════════════════════ -->
+<section id="offre">
+  <div class="container">
+    <div class="section-eyebrow">Ce que je propose</div>
+    <h2>Trois façons de <em>transformer</em> votre vie</h2>
+    <p class="section-intro">Mon accompagnement s'adapte entièrement à votre situation — que vous souhaitiez d'abord voyager mieux, créer un revenu complémentaire ou tout réinventer.</p>
+    <div class="offre-grid reveal">
+
+      <div class="offre-card">
+        <div class="offre-icon">🌊</div>
+        <h3>Club Voyageur Platinium</h3>
+        <p>Accédez immédiatement aux voyages Club Platinium à tarifs membres et transformez chaque escapade en expérience luxe accessible.</p>
+        <ul class="offre-list">
+          <li>Hôtels et resorts jusqu'à –70% sur le prix public</li>
+          <li>Crédits voyage mensuels cumulables</li>
+          <li>Séjour de bienvenue offert dès l'adhésion</li>
+          <li>Accès à + de 2 000 destinations dans le monde</li>
+          <li>Application mobile intuitive</li>
+          <li>Communauté de voyageuses passionnées</li>
+        </ul>
+        <a href="https://travorium.com/enroll.php?sponsor=45465" target="_blank" class="btn-ghost-dark">✈ Rejoindre le Club</a>
+      </div>
+
+      <div class="offre-card featured">
+        <div class="offre-icon">🌺</div>
+        <h3>Odyssée Complète</h3>
+        <p>L'offre phare : voyages ET revenu passif. Je vous accompagne pas à pas pour construire votre portefeuille partenaires et clients.</p>
+        <ul class="offre-list">
+          <li>Tout le Club Voyageur Platinium inclus</li>
+          <li>Accompagnement individuel mensuel</li>
+          <li>Plan d'action personnalisé sur 90 jours</li>
+          <li>Outils de prospection clé en main</li>
+          <li>Accès à la communauté privée de femmes</li>
+          <li>Formation marketing et réseaux sociaux</li>
+          <li>Scripts et argumentaires validés</li>
+        </ul>
+        <a href="https://calendly.com/natacha-lieben" target="_blank" class="btn-lagon">🗓 Réserver ma séance</a>
+      </div>
+
+      <div class="offre-card">
+        <div class="offre-icon">🦋</div>
+        <h3>Partenaire d'Affaires</h3>
+        <p>Pour les femmes prêtes à bâtir leur propre empire. Devenez leader d'équipe, créez votre réseau, multipliez vos revenus résiduels.</p>
+        <ul class="offre-list">
+          <li>Tout l'Odyssée Complète inclus</li>
+          <li>Mentorat individuel intensif</li>
+          <li>Stratégie de marque personnelle</li>
+          <li>Formation leadership et management</li>
+          <li>Accès aux événements internationaux</li>
+          <li>Revenus résiduels illimités</li>
+        </ul>
+        <a href="https://travorium.com/enroll.php?sponsor=45465" target="_blank" class="btn-ghost-dark">✈ Découvrir l'opportunité</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ BANDEAU CTA 1 ══════════════════════ -->
+<div class="cta-band reveal">
+  <div class="container">
+    <h3>Prête à voyager autrement et à créer votre liberté financière ?</h3>
+    <p>Réservez votre séance découverte gratuite de 30 minutes — sans engagement, 100% bienveillant.</p>
+    <div class="cta-group centered">
+      <a href="https://calendly.com/natacha-lieben" target="_blank" class="btn-gold">🗓 Réserver ma séance gratuite</a>
+      <a href="https://travorium.com/enroll.php?sponsor=45465" target="_blank" class="btn-ghost-light">✈ Voir la page du Club Platinium</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ POUR QUI ══════════════════════════ -->
+<section id="pour-qui">
+  <div class="container">
+    <div class="section-eyebrow">Mon programme est fait pour vous</div>
+    <h2>Vous vous reconnaissez<br>dans <em>l'une de ces femmes ?</em></h2>
+    <p class="section-intro">Mon accompagnement est conçu pour des profils précis — des femmes avec des désirs clairs et la volonté d'agir pour les réaliser.</p>
+    <div class="persona-grid reveal">
+      <div class="persona-card">
+        <div class="persona-emoji">🌸</div>
+        <h3>La femme en reconversion</h3>
+        <p>Vous sentez que votre vie professionnelle actuelle ne vous ressemble plus. Vous rêvez d'une activité à votre image, flexible, qui vous permette de voyager et de vous épanouir pleinement — sans tout risquer.</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-emoji">✨</div>
+        <h3>La femme en quête de sens</h3>
+        <p>Vous avez "tout réussi" sur le papier, mais quelque chose manque profondément. Vous voulez donner de la profondeur à votre quotidien et vous connecter à un projet qui a de l'impact — tout en voyageant réellement.</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-emoji">🌍</div>
+        <h3>La voyageuse frustrée</h3>
+        <p>Vous adorez voyager mais le budget, le manque de temps ou les contraintes vous en empêchent. Vous cherchez un moyen concret de voyager plus souvent, dans des hôtels d'exception — sans vous ruiner.</p>
+      </div>
+      <div class="persona-card">
+        <div class="persona-emoji">🕊️</div>
+        <h3>La future retraitée sereine</h3>
+        <p>Vous approchez de la cinquantaine et voulez préparer une retraite confortable sans sacrifier votre santé. Un revenu passif solide, des voyages réguliers dans des endroits magnifiques — construits dès aujourd'hui.</p>
+      </div>
+    </div>
+    <div class="cta-group centered" style="margin-top:3rem;">
+      <a href="https://calendly.com/natacha-lieben" target="_blank" class="btn-lagon">🗓 Je prends rendez-vous</a>
+      <a href="https://travorium.com/enroll.php?sponsor=45465" target="_blank" class="btn-ghost-light">✈ Je découvre le Club Platinium</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ RÉSULTATS ══════════════════════════ -->
+<section id="resultats">
+  <div class="container">
+    <div class="section-eyebrow">La preuve par les chiffres</div>
+    <h2>Ce que vous pouvez <em>espérer</em></h2>
+    <p class="section-intro">Des résultats concrets vécus par les membres à travers le monde — accessibles dès votre premier mois.</p>
+    <div class="stats-banner reveal">
+      <div class="stat-item">
+        <span class="stat-number">–70%</span>
+        <div class="stat-label">sur vos voyages</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">65+</span>
+        <div class="stat-label">pays accessibles</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">2 000+</span>
+        <div class="stat-label">destinations & resorts</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">∞</span>
+        <div class="stat-label">potentiel de revenus</div>
+      </div>
+    </div>
+    <div class="temoignages reveal">
+      <div class="temoignage">
+        <p class="temoignage-text">Grâce au Club Platinium, j'ai voyagé 4 fois en un an — Barcelone, Malaga, Aix-en-Provence... Des économies réelles, une liberté que je n'avais jamais connue avant.</p>
+        <div class="temoignage-author">Membre Club Platinium — France</div>
+      </div>
+      <div class="temoignage">
+        <p class="temoignage-text">Ce programme a littéralement changé ma vie. En 6 mois, j'ai pu quitter mon CDI et construire une activité qui m'appartient vraiment, depuis n'importe où dans le monde.</p>
+        <div class="temoignage-author">Partenaire d'affaires — France</div>
+      </div>
+      <div class="temoignage">
+        <p class="temoignage-text">700 dollars canadiens pour 10 jours en Espagne dans un 5 étoiles. Je n'aurais jamais cru cela possible. Maintenant je voyage chaque trimestre.</p>
+        <div class="temoignage-author">Membre Club Platinium — Canada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ PROCESSUS ══════════════════════════ -->
+<section id="processus">
+  <div class="container">
+    <div class="section-eyebrow">Comment ça marche</div>
+    <h2>Votre odyssée en <em>4 étapes</em></h2>
+    <p class="section-intro">Un parcours simple, progressif et entièrement accompagné — de la première conversation à votre première commission et votre premier voyage.</p>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Séance découverte</h3>
+        <p>Un échange offert de 30 minutes pour comprendre votre situation, vos désirs et définir ensemble si ce programme est fait pour vous — sans engagement.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Intégration Club Platinium</h3>
+        <p>Ouverture de votre compte membre, accès à la plateforme de voyage, premiers séjours planifiés. La transformation concrète commence immédiatement.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Stratégie sur 90 jours</h3>
+        <p>Construction de votre plan d'action personnalisé, acquisition de vos premiers clients, premières commissions. Je suis à vos côtés à chaque étape.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Liberté & revenu passif</h3>
+        <p>Votre réseau grandit, vos revenus récurrents aussi. Vous vivez pleinement le lifestyle que vous avez choisi — en voyageant souvent, dans des endroits magnifiques.</p>
+      </div>
+    </div>
+    <div class="cta-group centered" style="margin-top:3.5rem;">
+      <a href="https://calendly.com/natacha-lieben" target="_blank" class="btn-lagon">🗓 Démarrer mon odyssée</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ BANDEAU CTA 2 ══════════════════════ -->
+<div class="cta-band reveal" style="background: linear-gradient(135deg, #8C5A0A 0%, #C9A84C 100%);">
+  <div class="container">
+    <h3>Découvrez le Club Platinium Travorium</h3>
+    <p>La plateforme de voyage internationale qui transforme vos rêves de destinations en réalité — à un coût que vous n'imaginez pas encore possible.</p>
+    <div class="cta-group centered">
+      <a href="https://travorium.com/enroll.php?sponsor=45465" target="_blank" class="btn-gold" style="background:white; color: var(--ocean-dark);">✈ Voir la page du Club Platinium</a>
+      <a href="https://calendly.com/natacha-lieben" target="_blank" class="btn-ghost-light">🗓 Me faire accompagner</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ TRAVORIUM ══════════════════════════ -->
+<section id="travorium">
+  <div class="container">
+    <div class="section-eyebrow">Notre partenaire international</div>
+    <h2>La puissance <em>Club Platinium</em><br>derrière votre odyssée</h2>
+    <div class="travorium-grid reveal">
+      <div class="travorium-features">
+        <div class="feature-item">
+          <div class="feature-icon">🏨</div>
+          <div class="feature-text">
+            <h4>Hôtels & Resorts premium</h4>
+            <p>Accédez à des complexes 4 et 5 étoiles dans le monde entier à des tarifs membres exclusifs — souvent inférieurs à 1€ la nuit avec vos crédits cumulés.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🌐</div>
+          <div class="feature-text">
+            <h4>Présence dans 65+ pays</h4>
+            <p>Travorium est une entreprise internationale légalement enregistrée, membre de la FEDMD, avec des millions de membres actifs sur tous les continents.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">💰</div>
+          <div class="feature-text">
+            <h4>Plan de rémunération transparent</h4>
+            <p>Un système de commissions clair et puissant qui récompense votre travail et celui de votre équipe. Des revenus résiduels qui travaillent pour vous.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🎁</div>
+          <div class="feature-text">
+            <h4>Séjour de bienvenue offert</h4>
+            <p>Dès votre adhésion, un séjour vous est offert au choix parmi plusieurs destinations pour découvrir immédiatement la valeur réelle de votre abonnement.</p>
+          </div>
+        </div>
+      </div>
+      <div class="travorium-cta">
+        <div class="badge-exclusif">Opportunité Exclusive</div>
+        <h3>Prête à vivre l'expérience ?</h3>
+        <p>Rejoignez le Club Platinium via Manawaï Odyssée et bénéficiez de mon accompagnement stratégique complet pour lancer votre activité dans les meilleures conditions.</p>
+        <div class="cta-group centered">
+          <a href="https://travorium.com/enroll.php?sponsor=45465" target="_blank" class="btn-lagon">✈ Rejoindre le Club Platinium</a>
+        </div>
+        <br>
+        <a href="https://calendly.com/natacha-lieben" target="_blank" class="btn-ghost-light" style="font-size:0.68rem; padding:0.7rem 1.5rem;">🗓 Séance découverte gratuite d'abord</a>
+        <p style="font-size:0.7rem; color:rgba(245,230,192,0.5); margin-top:1rem;">30 minutes offertes · Sans engagement · 100% bienveillant</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ CONTACT ══════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div>
+        <div class="section-eyebrow">Passez à l'action</div>
+        <h2>Votre odyssée<br>commence <em>ici.</em></h2>
+        <p class="section-intro">Réservez votre séance découverte gratuite de 30 minutes. Ensemble, nous allons explorer votre potentiel et tracer votre route vers la liberté, les voyages et la prospérité.</p>
+        <div style="margin-top: 2.5rem;">
+          <div class="contact-info-item">
+            <span>📧</span>
+            <a href="/cdn-cgi/l/email-protection#cca1ada2adbbadbbada5a1a3a2a3a8b5bfa9a98caba1ada5a0e2afa3a1"><span class="__cf_email__" data-cfemail="4b262a252a3c2a3c2a22262425242f32382e2e0b2c262a222765282426">[email&#160;protected]</span></a>
+          </div>
+          <div class="contact-info-item">
+            <span>🗓️</span>
+            <a href="https://calendly.com/natacha-lieben" target="_blank">Réserver en ligne via Calendly</a>
+          </div>
+          <div class="contact-info-item">
+            <span>✈️</span>
+            <a href="https://travorium.com/enroll.php?sponsor=45465" target="_blank">Voir la page Club Platinium</a>
+          </div>
+          <div class="contact-info-item">
+            <span>📱</span>
+            <span>Instagram · Facebook · LinkedIn</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Votre prénom</label>
+          <input type="text" placeholder="Marie...">
+        </div>
+        <div class="form-group">
+          <label>Votre email</label>
+          <input type="email" placeholder="marie@email.com">
+        </div>
+        <div class="form-group">
+          <label>Votre situation actuelle</label>
+          <select>
+            <option value="">Choisissez votre profil...</option>
+            <option>Je veux voyager plus souvent et moins cher</option>
+            <option>Je cherche un revenu complémentaire passif</option>
+            <option>Je veux une reconversion professionnelle</option>
+            <option>Je prépare ma retraite confortable</option>
+            <option>Je veux tout : voyages + revenus + liberté !</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Votre message (optionnel)</label>
+          <textarea placeholder="Dites-moi ce qui vous attire dans ce projet..."></textarea>
+        </div>
+        <a href="https://calendly.com/natacha-lieben" target="_blank" class="form-submit">
+          🗓 Réserver ma séance découverte gratuite →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Manawaï <span>Odyssée</span></div>
+      <div class="footer-tagline">Voyager. Vibrer. Prospérer.</div>
+      <p class="footer-desc">Accompagnement stratégique pour femmes en quête de sens, de liberté et de voyages — en partenariat avec Travorium, Club Platinium international présent dans 65+ pays.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#about">L'histoire</a></li>
+        <li><a href="#offre">L'offre</a></li>
+        <li><a href="#pour-qui">Pour qui ?</a></li>
+        <li><a href="#resultats">Témoignages</a></li>
+        <li><a href="#travorium">Club Platinium</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Liens directs</h4>
+      <ul>
+        <li><a href="https://calendly.com/natacha-lieben" target="_blank">🗓 Prendre RDV</a></li>
+        <li><a href="https://travorium.com/enroll.php?sponsor=45465" target="_blank">✈ Club Platinium</a></li>
+        <li><a href="/cdn-cgi/l/email-protection#4429252a25332533252d292b2a2b203d372121042329252d286a272b29">📧 Email</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Manawaï Odyssée — <a href="/cdn-cgi/l/email-protection#fd909c939c8a9c8a9c949092939299848e9898bd9a909c9491d39e9290" style="color:inherit;"><span class="__cf_email__" data-cfemail="2f424e414e584e584e46424041404b565c4a4a6f48424e4643014c4042">[email&#160;protected]</span></a></span>
+    <div class="footer-links">
+      <a href="#">Mentions légales</a>
+      <a href="#">Confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Révélation au scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Navigation fluide
+  document.queryS
